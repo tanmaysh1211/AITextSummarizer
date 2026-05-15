@@ -1,0 +1,87 @@
+# ─────────────────────────────────────────────
+# Python
+# ─────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Compiled extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# ─────────────────────────────────────────────
+# Virtual Environment
+# ─────────────────────────────────────────────
+venv/
+env/
+ENV/
+
+# ─────────────────────────────────────────────
+# VS Code
+# ─────────────────────────────────────────────
+.vscode/
+
+# ─────────────────────────────────────────────
+# Jupyter / Colab
+# ─────────────────────────────────────────────
+.ipynb_checkpoints/
+
+# ─────────────────────────────────────────────
+# Environment variables
+# ─────────────────────────────────────────────
+.env
+
+# ─────────────────────────────────────────────
+# Logs
+# ─────────────────────────────────────────────
+*.log
+
+# ─────────────────────────────────────────────
+# HuggingFace / Transformers cache
+# ─────────────────────────────────────────────
+.cache/
+hf_cache/
+huggingface/
+
+# ─────────────────────────────────────────────
+# PyTorch
+# ─────────────────────────────────────────────
+*.pt
+*.pth
+
+# ─────────────────────────────────────────────
+# Model outputs
+# ─────────────────────────────────────────────
+model/checkpoint-*/
+model/*.safetensors
+model/*.bin
+
+# Ignore tokenizer/model generated files
+model/config.json
+model/generation_config.json
+model/tokenizer.json
+model/tokenizer_config.json
+model/special_tokens_map.json
+model/spiece.model
+
+# ─────────────────────────────────────────────
+# OS files
+# ─────────────────────────────────────────────
+.DS_Store
+Thumbs.db

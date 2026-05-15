@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Text Summarizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <!-- Background grid -->
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <div class="page-wrap">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="logo-mark" aria-hidden="true">∑</div>
+      <div class="header-text">
+        <h1 class="site-title">Summarizer</h1>
+        <p class="site-sub">T5 · SAMSum · Fine-tuned</p>
+      </div>
+      <div class="header-badge" id="status-badge">
+        <span class="badge-dot"></span>
+        <span class="badge-label">checking...</span>
+      </div>
+    </header>
+
+    <!-- Main layout: two columns -->
+    <main class="main-grid">
+
+      <!-- Left: input panel -->
+      <section class="panel panel--input" aria-label="Dialogue input">
+        <div class="panel-header">
+          <span class="panel-label">Dialogue</span>
+          <button class="btn-ghost" id="btn-clear" title="Clear input">clear</button>
+        </div>
+        <textarea
+          id="dialogue-input"
+          class="dialogue-box"
+          placeholder="Paste a multi-turn conversation here…&#10;&#10;Alice: Are you coming to the meeting?&#10;Bob: Yes, I'll be there at 3pm.&#10;Alice: Great, see you then!"
+          spellcheck="false"
+          aria-label="Dialogue text"
+        ></textarea>
+        <div class="panel-footer">
+          <span class="char-count" id="char-count">0 chars</span>
+          <button class="btn-primary" id="btn-summarize">
+            <span class="btn-text">Summarize</span>
+            <span class="btn-loader" aria-hidden="true"></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Right: output panel -->
+      <section class="panel panel--output" aria-label="Summary output" aria-live="polite">
+        <div class="panel-header">
+          <span class="panel-label">Summary</span>
+          <button class="btn-ghost" id="btn-copy" title="Copy summary" disabled>copy</button>
+        </div>
+        <div class="summary-box" id="summary-output">
+          <div class="empty-state" id="empty-state">
+            <div class="empty-icon" aria-hidden="true">◈</div>
+            <p>Your summary will appear here.</p>
+          </div>
+        </div>
+        <div class="panel-footer">
+          <span class="model-tag">t5-small · beam=4</span>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Error toast -->
+    <div class="toast" id="error-toast" role="alert" aria-live="assertive">
+      <span id="toast-msg"></span>
+    </div>
+
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
